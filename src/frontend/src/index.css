@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark mode only — QueryAI dark SaaS */
+    --background: 0.14 0.036 255;
+    --foreground: 0.92 0.004 255;
+    --card: 0.16 0.038 255;
+    --card-foreground: 0.92 0.004 255;
+    --popover: 0.18 0.04 255;
+    --popover-foreground: 0.92 0.004 255;
+    --primary: 0.6 0.2 255;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.2 0.044 255;
+    --secondary-foreground: 0.92 0.004 255;
+    --muted: 0.19 0.042 255;
+    --muted-foreground: 0.62 0.01 255;
+    --accent: 0.22 0.05 255;
+    --accent-foreground: 0.92 0.004 255;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.045 255;
+    --input: 0.22 0.045 255;
+    --ring: 0.6 0.2 255;
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.16 0.038 255;
+    --sidebar-foreground: 0.92 0.004 255;
+    --sidebar-primary: 0.6 0.2 255;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.2 0.044 255;
+    --sidebar-accent-foreground: 0.92 0.004 255;
+    --sidebar-border: 0.22 0.045 255;
+    --sidebar-ring: 0.6 0.2 255;
+    /* Custom tokens */
+    --user-bubble: 0.26 0.07 255;
+    --bot-bubble: 0.23 0.02 255;
+    --icon-bg: 0.19 0.042 255;
+    --divider: 0.22 0.045 255;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground));
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
